@@ -1,0 +1,18 @@
+# V1.7 — attention check and closing screen (HANDOFF §2, §3 I-DEBRIEF; OL §4)
+
+attention_check:
+  item_id: v17_attention
+  text: "TODO(research): attention-check item"
+  source: "HANDOFF §2 V1.7"
+
+closing:
+  item_id: v17_closing
+  # While the debrief flag is off this screen only thanks the participant and says an
+  # explanation will follow after the study ends (I-DEBRIEF).
+  text: "TODO(research): thank-you text; explanation follows after the study ends"
+  source: "HANDOFF §3 I-DEBRIEF"
+
+debrief:
+  item_id: v17_debrief
+  text: "TODO(research): full debrief (shown only when the debrief flag is on)"
+  source: "OL §4"

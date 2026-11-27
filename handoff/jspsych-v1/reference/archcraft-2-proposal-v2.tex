@@ -1,0 +1,672 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage[round]{natbib}
+\usepackage{hyperref}
+
+\definecolor{ArchNavy}{HTML}{1B365D}
+\definecolor{ArchTeal}{HTML}{0E6E75}
+\definecolor{ArchPlum}{HTML}{6B3A7E}
+\definecolor{ArchAmber}{HTML}{9E5A00}
+\definecolor{SoftBg}{HTML}{F4F6F9}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ArchNavy,
+  citecolor=ArchTeal,
+  urlcolor=ArchTeal,
+  pdftitle={ArchCraft 2.0 Research Proposal},
+  pdfauthor={ArchCraft 2.0 Research Team}
+}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=0.2em,topsep=0.2em}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=0.2em,topsep=0.2em}
+
+\newcommand{\todo}[1]{\textcolor{ArchAmber}{\textbf{[Action/Verify: #1]}}}
+\newcommand{\deltaTag}{\textcolor{ArchTeal}{\textbf{[\(\Delta\) from rev2]}}}
+
+\title{\textbf{\Large ArchCraft 2.0: A Controlled Comparison of Luanti and Logisim-Evolution for Teaching Digital Logic, with a Persuasive Systems Design Lens}\\[0.4em]
+\large Full Research Proposal and Sequential Volunteer Study Addendum}
+
+\author{
+  Roan Cedric Campo \quad Lorenz Bernard Marqueses \quad Clive Jarel Ang \\
+  Diane Benedict Panganiban \quad Enzo Arkin Panugayan \quad Justin Rainier Go \\[0.3em]
+  \small College of Computer Studies, De La Salle University, Manila, Philippines \\
+  \small \textit{Prepared for faculty review: Sir Roger Luis Uy, Ms.\ Jiji, and Sir Hiroki}
+}
+
+\date{November 18, 2026 \quad (Target implementation: 2nd Term AY 2026--2027, starting January 2027)}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+Undergraduate computer architecture courses require students to connect Boolean primitives, combinational circuits, sequential state, and arithmetic execution across multiple levels of abstraction. Our prior classroom study, \textit{From Bytes to Blocks} \citep[ArchCraft~1;][]{campo2026}, demonstrated strong student engagement using Minecraft Redstone for microprogramming, but suffered from two critical barriers: proprietary software licensing costs at cohort scale and a single-group, post-test-only design that could not isolate platform effects from instruction or novelty. \textbf{ArchCraft~2.0} resolves both constraints through a full-term, quasi-experimental controlled comparison across 10 sections of an undergraduate Computer Architecture course ($\approx 400$ students in $\approx 80$ groups of five). Three sections ($\approx 120$ students, $\approx 24$ groups) construct digital logic circuits and an application-based capstone in \textbf{Luanti / Mineclonia} (a free, open-source voxel engine with Minecraft-faithful redstone), while seven sections ($\approx 280$ students, $\approx 56$ groups) complete the identical nine-module curriculum, four-step faded scaffolding, and five-phase capstone in \textbf{Logisim-Evolution}. Conceptual learning is measured pre and post using the validated, platform-neutral Digital Logic Concept Inventory \citep[DLCI;][]{herman2011}, complemented by per-module closed-loop traffic-light calibration flags, Intrinsic Motivation Inventory (IMI) and Persuasive Systems Design (PSD) measures, \citet{klepsch2017} cognitive load scales, usability (SUS), programmatic artifact analysis, and instructor time logs to evaluate one-instructor sustainability. A sequential, optional \textbf{Addendum} specifies a companion volunteer study probing quantum-cognition signatures in learner judgment without adding survey friction to the main course.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%==============================================================================
+\part*{Part I: Main Research Proposal}
+\addcontentsline{toc}{part}{Part I: Main Research Proposal}
+%==============================================================================
+
+\section{Introduction}
+\label{sec:intro}
+
+Computer architecture and digital logic require learners to reason simultaneously across physical/gate representations, Boolean algebra, timing, and system state. Because hardware state transitions are largely invisible without simulation, traditional lecture-only instruction imposes high intrinsic cognitive load and leaves foundational misconceptions unchallenged \citep{sweller2011,nikolic2009}.
+
+In our prior iteration, \textit{From Bytes to Blocks} \citep[ArchCraft~1;][]{campo2026}, students implemented microcode control signals for a 16-bit Von Neumann CPU in vanilla Minecraft. While the study revealed high engagement, strong correlations between Persuasive Systems Design (PSD) constructs and Self-Determination Theory (SDT) needs (Primary Task Support with Autonomy, $\rho \approx 0.89$; System Credibility with Competence, $\rho \approx 0.82$), and a mean project grade of $97.70\%$, it also exposed four structural limitations:
+\begin{enumerate}
+  \item \textbf{Missing control group:} Like $81\%$ of Minecraft education studies reviewed by \citet{alawajee2021}, ArchCraft~1 used a one-group post-test-only design and could not separate medium effects from instructional novelty or regular coursework. Reviewers of the Persuasive 2026 submission explicitly called for a controlled comparison against a conventional simulator.
+  \item \textbf{Proprietary licensing barrier:} Requiring Minecraft licenses across large cohorts creates institutional procurement overhead and student equity barriers. Migrating to \textbf{Luanti} (formerly Minetest, LGPL) paired with \textbf{Mineclonia} (GPL) eliminates software licensing cost entirely while enabling server-side Lua instrumentation.
+  \item \textbf{Ceiling effects and platform friction:} A $97.70\%$ project grade ceiling leaves no variance to detect between-arm differences, while a full CPU in vanilla redstone required $396$ ticks per instruction cycle ($3{,}168$ ticks per 8-cycle assembly instruction), causing Platform Limitations sentiment to drop to $-0.58$ and resilience to $0.39$.
+  \item \textbf{Scope recommendation from ArchCraft~1:} \citet{campo2026} explicitly recommended \emph{against} requiring full CPUs in vanilla voxel worlds and advocated modular, small-scale combinational and sequential circuits instead.
+\end{enumerate}
+
+ArchCraft~2.0 directly implements that recommendation and answers the prior paper's own call for a controlled trial. Rather than a full CPU, students complete eight foundational digital logic modules (from gates through flip-flops, binary arithmetic, and a 4-bit ALU) followed by an application-based capstone (Module~9). Both arms receive identical lectures, handbooks, faded worked examples, automated verification latency, and capstone specifications; only the construction environment—Luanti/Mineclonia versus Logisim-Evolution—differs.
+
+\section{Research Questions}
+\label{sec:rqs}
+
+To prevent post-hoc p-hacking across a rich term-long dataset, we separate \textbf{confirmatory} main-study questions from \textbf{exploratory} questions prior to data collection:
+
+\begin{itemize}
+  \item \textbf{RQ1 (Primary, Confirmatory --- Conceptual Learning):} Do students constructing digital logic circuits in Luanti/Mineclonia and Logisim-Evolution differ in conceptual learning gains on the validated Digital Logic Concept Inventory (DLCI) when both arms receive equivalent scaffolding?
+  \item \textbf{RQ2 (Confirmatory --- Metacognitive Calibration):} Do the two construction environments differ in students' calibration—specifically calibration bias (over- vs.\ underconfidence), absolute accuracy, and discrimination ($d'$)—across per-module traffic-light self-assessments and pre/mid/post confidence ratings?
+  \item \textbf{RQ3 (Confirmatory --- Motivation, Persuasive Design, and Load):} \deltaTag\ Which Persuasive Systems Design (PSD) features of each environment relate to intrinsic motivation (SDT competence, autonomy, relatedness via IMI), task value/cost (EVT), cognitive load (intrinsic, extraneous, germane), and perceived usability (SUS)?
+  \item \textbf{RQ4 (Confirmatory/Descriptive --- Sustainability):} Can a small instructional team (and, counterfactually, a single instructor) sustainably author, deliver, and grade a 400-student cohort using non-AI programmatic verification tooling, as measured by categorized instructor/helper time logs and tool build-versus-savings ledgers?
+  \item \textbf{RQ-QC (Exploratory --- Quantum Cognition Bridge to Paper~2):} \deltaTag\ Do learners' in-course judgments exhibit non-classical probability signatures—specifically question-order effects (QQ equality), Quantum Zeno stabilization under standard (end-of-module) vs.\ frequent (mid- and end-of-module) flag cadence, and cognitive $\times$ motivational contextuality (Design~B CHSH/Contextuality-by-Default)—and do these patterns relate to learning gains or arm?
+\end{itemize}
+
+\section{Review of Related Literature}
+\label{sec:rrl}
+
+\subsection{Construction-Based and Game-Based Learning in Digital Logic}
+Constructionist pedagogy holds that learners build deeper mental models when constructing shareable, inspectable artifacts \citep{papert1991}. In computer architecture, hands-on processor and circuit construction improves student motivation and conceptual grasp, and \citet{dogan2024} specifically demonstrated that \emph{peer review and public presentation between project phases} deepen understanding beyond construction alone. Game-based environments such as Factorio, Turing Complete \citep{mckanna2024}, and Zachtronics titles illustrate diverse computational abstractions, while \citet{leroy2022} compared Minecraft redstone lessons against PowerPoint instruction on logic gates, observing stronger construction-based retention in Minecraft alongside higher reported cognitive processing demands in the static control.
+
+\subsection{Voxel Environments and the Control-Group Gap}
+\citet{alawajee2021} reviewed $42$ Minecraft education studies and found that only $19\%$ included a control group ($81\%$ uncontrolled). Recent digital-logic systems reflect both the technical promise and methodological gap:
+\begin{itemize}
+  \item \textbf{\citet{cruzgarcia2026}} (\textit{Electronics}, 15(3):499) built a Spigot/Paper zero-client Minecraft plugin using Multiverse/WorldGuard world cloning and black-box signal injection under a software clock, achieving high completion rates ($100\%$ basic gates, $93.3\%$ multiplexers, $80\%$ flip-flops, $N=30$). However, their pilot was voluntary, non-assessable, and lacked a control group, leaving learning gains vs.\ Verilog/simulators unresolved. Crucially, their §7.4 observation—that visible sequential toggling teaches verification as state-space exploration (\emph{``slowness as a feature''})—and their zero-client server-side design directly inform ArchCraft~2.0.
+  \item \textbf{\citet{grobelna2023}} compared Minecraft vs.\ a control on Petri nets ($N=51$: $43$ experimental, $8$ control) using intact groups, a researcher-made test, no pre-test in the control arm ($12.02$ vs.\ $11.125$), and no inferential statistics. It serves as a cautionary case for why ArchCraft~2.0 must use a validated external instrument, pre/post measurement in both arms, and explicit multilevel statistical modeling.
+\end{itemize}
+
+\subsection{Circuit Simulators as an Active Control}
+Logisim-Evolution is a widely adopted, open-source educational circuit simulator \citep{nikolic2009}. Comparing Luanti against an under-resourced or strawman Logisim track would confound medium effects with instructional quality. Consequently, Logisim serves as an \emph{active, equally scaffolded control}: it shares identical lectures, handbooks, video lengths, worked-example fading schedules, automated test-vector feedback, and capstone specifications.
+
+\subsection{Persuasive Systems Design, SDT, and Supporting Behavioral Lenses}
+\deltaTag\ Rather than analyzing persuasive features post-hoc as in ArchCraft~1, ArchCraft~2.0 embeds Persuasive Systems Design (PSD) into module and tooling design from the outset, paired with Self-Determination Theory \citep[SDT;][]{ryan2000} as the core motivational lens. \citet{tikka2025} provide an explicit bridge mapping PSD categories (Primary Task Support, Dialogue Support, System Credibility Support, Social Support) onto SDT needs (autonomy, competence, relatedness). Three supporting lenses guide design without inflating survey length:
+\begin{itemize}
+  \item \textbf{Expectancy-Value Theory (EVT):} A brief EVT subscale including perceived \emph{cost} (Flake et al., 2015; \todo{verify primary EVT source in \texttt{sources/}}) explains why students attempt or skip stretch tasks and capstone options across platforms.
+  \item \textbf{Self-Regulated Learning (SRL):} Per-module self-assessment flags operationalize SRL monitoring, while automatic remediation triggers operationalize SRL control.
+  \item \textbf{Persuasive / Desirable Friction:} Whereas classical PSD emphasizes reduction (making tasks effortless), building circuits in a 3D voxel space introduces deliberate, visible process friction. Framed as a desirable difficulty and process-visibility mechanism (especially relevant when AI tools can readily synthesize Logisim \texttt{.circ} XML), we examine whether spatial construction supports deeper encoding or merely adds extraneous load.
+\end{itemize}
+
+\subsection{Measuring Conceptual Learning: The DLCI}
+The \textbf{Digital Logic Concept Inventory (DLCI)} \citep{herman2010,herman2011,herman2014} is a 24-item ($\beta 1.0$) multiple-choice instrument whose distractors were derived from student interviews to diagnose specific misconceptions. Across $n=688$ students at six institutions, $\beta 1.0$ achieved Cronbach $\alpha = 0.75$, split-half $r = 0.68$ ($p < 0.01$), item difficulty $0.31$--$0.85$, and a mean score of $13.26/24$ ($\approx 55\%$), eliminating ceiling effects. Because \citet{longino2006} warns that novice students may have no formed misconceptions prior to instruction—causing day-zero pre-tests to cluster near random guessing—we pair the DLCI pre-test with a distinct baseline characterization survey as fallback covariates.
+
+\subsection{Calibration and Closed-Loop Traffic-Light Flags}
+Self-report engagement surveys cannot distinguish ``they enjoyed it'' from ``they learned it.'' Pairing per-module red/amber/green self-assessments and pre/mid/post $0$--$100$ confidence judgments with objective module and DLCI scores yields standard calibration indices \citep{schraw2009}: \textbf{bias} (mean confidence minus mean performance), \textbf{absolute accuracy}, and \textbf{discrimination} ($d'$/meta-$d'$, avoiding Goodman--Kruskal $\gamma$ which is bias-contaminated; \citealp{fleming2014}). Crucially, \citet{black1998} and \citet{black2002} emphasize that formative gains ($d \approx 0.4$--$0.7$) require \emph{subsequent corrective action}, not passive traffic-light logging. Repeated Judgments of Learning (JOLs) also induce reactivity—shifting calibration and potentially collapsing uncertain knowledge states \citep[a convergence between metacognition, knowledge-tracing collapse in][and quantum Zeno measurement]{wang2027}.
+
+\subsection{Worked Examples, Fading, and Cognitive Load}
+\citet{sweller2011} show that studying worked examples lowers extraneous load for novices, whereas the \emph{expertise reversal effect} reverses this benefit once schemas form. \citet{renkl2002} and \citet{salden2008} demonstrate that \emph{gradual fading} via completion problems outperforms abrupt transitions to open problem solving. We measure task-level intrinsic, extraneous, and germane load using the open-access, 8-item (or 7-item without the optional GCL item) \citet{klepsch2017} scale ($\alpha = 0.80$--$0.86$), avoiding domain-adaptation threats present in lecture-focused scales.
+
+\subsection{Quantum Cognition in Learning (Preview)}
+Quantum probability theory \citep[QPT;][]{pothos2022} applies Hilbert-space probability—without any claim of quantum brain physics—to judgment order effects \citep{wang2014}, state collapse under measurement, and non-separable judgments. \citet{brikho2026} highlights the Quantum Question (QQ) equality as a parameter-free diagnostic for conceptual-change items (§3.5) and notes (§3.6) that \emph{no empirical evidence yet demonstrates cognitive-motivational entanglement in educational settings}. Full theoretical treatment and secondary tasks reside in the Sequential Addendum (Part~II).
+
+\subsection{The Narrow Research Gap}
+To our knowledge, no controlled classroom study compares an open-source voxel construction environment against a conventional circuit simulator on a validated, platform-neutral conceptual inventory, over an entire course, with matched faded scaffolding, closed-loop calibration, and measured instructor workload.
+
+\section{The Intervention}
+\label{sec:intervention}
+
+\subsection{Platform Stack: Luanti + Mineclonia}
+Luanti is an open-source voxel engine (LGPL), distinct from the game modules running atop it. We select \textbf{Mineclonia} over VoxeLibre/Mesecons:
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+\textbf{Criterion} & \textbf{Mineclonia (Selected)} & \textbf{VoxeLibre / Mesecons} \\
+\midrule
+Circuit system & Minecraft-faithful redstone & Mesecons \\
+Gate pedagogy (Mod.\ 1) & Students \textbf{construct} NOT/AND/OR/XOR from torches, repeaters, comparators & Supplies pre-built gate nodes (symbol recognition only) \\
+Mesecons mod stability & Partial compatibility; Extra Wires crashes & Full Mesecons ecosystem \\
+Ports ArchCraft~1 builds & Yes (Minecraft redstone semantics) & No \\
+Client deployment & Unmodified Luanti client; server-side Lua mods only & Unmodified Luanti client \\
+\bottomrule
+\end{tabularx}
+\caption{Platform stack selection rationale.}
+\label{tab:stack}
+\end{table}
+
+Constructing gates from primitives in Module~1 preserves core pedagogical goals; higher-level modular abstractions are introduced deliberately from Module~3 onward in parallel with the fading schedule.
+
+\subsection{Modules, Fading, and Grading Alignment}
+Resolving an earlier tension between a 4-module arithmetic/ALU proposal and the 6-module agreed syllabus (where the 4-module list omitted 11 of 24 DLCI items and the sequential logic required by a traffic-light FSM capstone), both arms execute the \textbf{9-module union}:
+\begin{enumerate}
+  \item \textbf{Binary \& Boolean Logic:} binary representation, switches, constructing NOT/AND/OR/XOR from primitives, truth tables.
+  \item \textbf{Combinational Logic:} gate composition, Boolean simplification, don't-cares.
+  \item \textbf{Multiplexers \& Demultiplexers:} selection logic and data routing.
+  \item \textbf{Encoders \& Decoders:} address decoding and priority encoding.
+  \item \textbf{Sequential Logic:} state, clocking, timing diagrams.
+  \item \textbf{Flip-Flops:} latches, flip-flops, Mealy/Moore state machines, registers.
+  \item \textbf{Binary Arithmetic:} half/full adders, carry generation, two's complement, overflow.
+  \item \textbf{ALU Simulation:} interact with an 8-bit ALU, then construct a 4-bit ALU from Modules~1--7 components.
+  \item \textbf{Application-Based Capstone:} compose arithmetic/comparison and sequential FSM control for a specified real-world problem.
+\end{enumerate}
+
+\textbf{Module structure (``Mico-styled'' / CodeRank blueprint):} Every module follows the same anti-copy-paste group workflow across both arms: (a) general algorithmic/circuit blueprint, (b) $\sim 5$ worked examples along a \textbf{4-step fade} (1: fully worked follow-along $\rightarrow$ 2: mostly given completion $\rightarrow$ 3: half-given completion $\rightarrow$ 4: open specification), (c) an applied scenario, and (d) an escape-room-style group logic puzzle (e.g., decoding clues to unlock lamps under key constraints).
+
+\textbf{Closed-loop flag remediation:} Per-module traffic-light self-assessments trigger matched actions across arms: \textit{Red} routes the student to a targeted remedial completion exercise; \textit{Amber} unlocks a worked-step hint sheet; \textit{Green} offers an optional optimization/stretch variant.
+
+\textbf{Grading weights (aligned with course policy):} Modules~1--8 collectively carry $\sim 10\%$ of the course grade (low-stakes practicals; completion logged per module as a potential effort confound), while Module~9 (Capstone) carries $30\%$.
+
+\subsection{Application-Based Capstone}
+\label{sec:capstone}
+To eliminate free-design vs.\ specification confounds and enforce arm neutrality, all groups complete a \textbf{5-phase pipeline}:
+\begin{enumerate}
+  \item \textbf{Proposal:} Select from $12+$ curated demo proposals (e.g., smart four-way traffic intersection controller, train-station phase ordering, randomized math-training minigames, 3D/visual circuit-optimization tools) or propose an instructor-approved equivalent. \textbf{No proposal topic may repeat within the same section} (repeats across sections are permitted).
+  \item \textbf{Arm-Neutral HDL Planning:} Both arms produce an identical Hardware Description Language specification before platform construction begins, serving as an objective, constructed, platform-neutral intermediate outcome.
+  \item \textbf{Structured Peer Review:} Graded cross-group review of HDL plans \citep[adapting][]{dogan2024}.
+  \item \textbf{Execution:} Build in Luanti/Mineclonia or Logisim-Evolution (e.g., 4-bit ALU traffic-count comparator + Mealy/Moore FSM controller).
+  \item \textbf{Demo \& Test-Vector Verification:} Public presentation and automated trace verification against arm-neutral safety assertions: \emph{mutual exclusion} (never two greens simultaneously), \emph{phase ordering} (green preceded by opposing red), \emph{minimum phase duration} ($\ge N$ ticks), and \emph{liveness} (no direction starved).
+\end{enumerate}
+
+\subsection{Persuasive Systems Design (PSD) Feature Mapping}
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lXXX}
+\toprule
+\textbf{PSD Category} & \textbf{PSD Principle} & \textbf{Course / Tooling Feature} & \textbf{SDT / Behavioral Link} \\
+\midrule
+Primary Task & Reduction / Tunneling & 4-step faded templates; clear module progression & Competence (scaffolded mastery) \\
+Primary Task & Self-Monitoring & Per-module red/amber/green flags + automated remediation & SRL monitoring \& control \\
+Primary Task & Desirable Friction & Visible 3D wiring/timing in Luanti vs.\ schematic wiring in Logisim & Process transparency; resists trivial shortcuts \\
+Dialogue & Praise / Feedback & Immediate deterministic test-vector pass/fail + localized sub-module diagnostics & Competence (low-latency feedback) \\
+System Credibility & Verifiability / Real-World Feel & Unmodified client, reproducible traces, real-world traffic/train specs & Competence \& Task Value (EVT) \\
+Social Support & Social Learning / Cooperation & Groups of 5, escape-room role split, Phase~3 peer review & Relatedness \& Autonomy \\
+\bottomrule
+\end{tabularx}
+\caption{PSD-to-SDT design mapping embedded identically across both arms.}
+\label{tab:psd}
+\end{table}
+
+\subsection{Programmatic Tooling (Zero-AI Grading)}
+All student grading and verification scripts operate \textbf{without AI} to guarantee determinism, zero API cost, and transparency:
+\begin{itemize}
+  \item \textbf{Logisim-Evolution:} Native CLI verification via \texttt{logisim --test-vector} and \texttt{-tty table} trace diffing (pinned JAR version, exit codes pre-verified).
+  \item \textbf{Luanti / Mineclonia:} Server-side Lua mod (unmodified client) capturing student regions via \texttt{core.\allowbreak create\_schematic} and \texttt{core.\allowbreak read\_schematic}, injecting test signals under a software clock \citep[following][]{cruzgarcia2026}, and verifying sub-modules for localized diagnostics and partial credit.
+  \item \textbf{Support \& Creativity Tooling:} Programmatic Q\&A generation utilities, automated graph and schematic elaboration and peer-distance metrics computed \emph{only} on functionally passing circuits (filtering broken builds), and an optional \textbf{block-placement timeline logging mod} in Luanti to capture construction process traces.
+\end{itemize}
+
+\subsection{Multiplayer and Fallback Protocol}
+If Luanti multiplayer exhibits instability during the Dec~5 standard testing milestone, the escape-room group puzzle switches cleanly to a pre-specified fallback: \textbf{externalized role splitting} (one builder/operator in-world, teammates reading module blueprints and decoding constraints alongside).
+
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Study Design}
+\deltaTag\ Because institutional registration assigns students to course sections under distinct instructors, ArchCraft~2.0 uses a \textbf{quasi-experimental, section-level two-arm design} across $10$ sections ($\approx 40$ students/section; $N \approx 400$ students; $\approx 80$ groups of five):
+\begin{itemize}
+  \item \textbf{Experimental Arm (Luanti / Mineclonia):} $3$ sections taught by Sir Roger ($\approx 120$ students, $\approx 24$ groups).
+  \item \textbf{Control Arm (Logisim-Evolution):} $7$ sections taught by Ms.\ Jiji ($3$ sections) and Sir Hiroki ($4$ sections; $\approx 280$ students, $\approx 56$ groups).
+\end{itemize}
+Students enroll via regular university registration; conditions are assigned at the section level. Both arms share identical lectures, module specifications, fading schedules, feedback latency, and capstone rubrics.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node distance=6mm and 6mm,
+  box/.style={draw=ArchNavy!60, rounded corners=3pt, fill=SoftBg, inner sep=6pt, font=\small, align=center},
+  exp/.style={draw=ArchTeal, thick, rounded corners=3pt, fill=ArchTeal!8, inner sep=6pt, font=\small, align=center},
+  ctrl/.style={draw=ArchNavy, thick, rounded corners=3pt, fill=ArchNavy!8, inner sep=6pt, font=\small, align=center},
+  rand/.style={draw=ArchPlum, rounded corners=3pt, fill=ArchPlum!8, inner sep=5pt, font=\footnotesize, align=center},
+  arr/.style={->,>=Stealth,thick,draw=ArchNavy!70}
+]
+  \node[box, text width=13.4cm] (cohort) {\textbf{Cohort: 10 Sections ($\approx 400$ students, $\approx 80$ groups of 5)} \\ Shared lectures, 9-module sequence, 4-step fading, 5-phase capstone, DLCI pre/post};
+  \node[exp, below=7mm of cohort, xshift=-3.55cm, text width=6.1cm] (armA) {\textbf{Experimental Arm: Luanti} \\ Sir Roger (3 sections) \\ $\approx 120$ students $\cdot$ $\approx 24$ groups};
+  \node[ctrl, below=7mm of cohort, xshift=3.55cm, text width=6.1cm] (armB) {\textbf{Control Arm: Logisim} \\ Ms.\ Jiji (3) + Sir Hiroki (4) \\ $\approx 280$ students $\cdot$ $\approx 56$ groups};
+  \node[rand, below=7mm of $(armA.south)!0.5!(armB.south)$, text width=13.4cm] (within) {\textbf{Within-Section Randomizations (unconfounded by instructor overlap)} \\ (1) Test Order (2 orders, indiv.; DLCI 18/19) \quad (2) Flag Cadence (standard vs.\ frequent, group) \quad (3) QC Design~B (4 cells, indiv.)};
+  \draw[arr] (cohort.south -| armA.north) -- (armA.north);
+  \draw[arr] (cohort.south -| armB.north) -- (armB.north);
+  \draw[arr] (armA.south) -- (armA.south |- within.north);
+  \draw[arr] (armB.south) -- (armB.south |- within.north);
+\end{tikzpicture}
+\caption{Quasi-experimental section-level arm structure with nested within-section randomizations.}
+\label{fig:design}
+\end{figure}
+
+\subsection{Participants, Group Formation, and ID Linkage}
+Participants are undergraduate Computer Architecture students (CS, NIS, and ST tracks). Groups of five are self-selected within sections, consistent with course policy. To prevent post-hoc reshuffling around platform preferences, groups must lock in Week~0 before full project mechanics are briefed. To join pre/mid/post datasets and optional volunteer data while preserving anonymity from instructors, students generate a deterministic \textbf{self-generated identification code (SGIC)} using a fixed multi-part prompt recipe finalized before January.
+
+\subsection{Units of Analysis}
+\begin{itemize}
+  \item \textbf{Group level ($n \approx 80$):} Module autograder completion/scores, HDL planning artifacts, and Module~9 capstone scores.
+  \item \textbf{Individual level ($N \approx 400$):} DLCI conceptual gain, per-module calibration indices, IMI/SDT motivation, EVT value/cost, Klepsch cognitive load, SUS usability, and main-study QC items.
+\end{itemize}
+
+\subsection{Procedure and Timeline}
+Week~0: Ethics briefing and third-party consent, SGIC creation, Baseline characterization survey, and DLCI pre-test (administered in class). Weeks~1--10: Modules~1--8 with per-module traffic-light flags (standard or frequent cadence) and automated remediation triggers; mid-term anchor survey (confidence, Klepsch load, QC Design~B). Weeks~11--14: Capstone proposal, arm-neutral HDL planning, cross-group peer review, build, and public test-vector demo; Post-test battery (DLCI, IMI, PSD, EVT, Klepsch load, SUS, attitudinal post, contamination check, QC Design~B).
+
+\subsection{Within-Section Randomizations}
+\deltaTag\ Even though platform condition is assigned by section, two experimental factors are randomized \emph{within section}, remaining unconfounded by instructor:
+\begin{enumerate}
+  \item \textbf{Test Question Order (Individual level):} Two counterbalanced DLCI/instrument orders (specifically permuting incompatible state items 18 and 19) to prevent neighbor copying and provide a \emph{secondary} order-effect (QQ equality) test. Because these are knowledge items scored correct/incorrect, and one can teach the next, the primary QQ test is in the volunteer study (Addendum A6).
+  \item \textbf{Flag Cadence (Group level):} Standard (end-of-module) vs.\ frequent (mid- and end-of-module) traffic-light prompts randomized across groups within each section, enabling a clean within-instructor test of JOL reactivity / Quantum Zeno dynamics without withholding support.
+  \item \textbf{Design~B QC Pairing (Individual level):} At mid-term and post-test, students are randomly assigned within section to 1 of 4 cognitive $\times$ motivational yes/no framing cells ($\approx 100$ students/cell across the cohort).
+\end{enumerate}
+
+\subsection{Statistical Analysis Plan}
+Primary inference uses \textbf{hierarchical linear mixed-effects models} (students nested within project groups, nested within sections), adjusting for baseline covariates (prior voxel/Logisim/programming exposure and pre-test DLCI—falling back to baseline covariates if pre-test clusters near chance per \citealp{longino2006}).
+
+\textbf{Power and cluster reality:} An earlier within-section design ($\approx 200$ students, $40$ groups randomized $20$ vs.\ $20$, assuming $\text{ICC}=0.15$--$0.30$) yielded effective $N \approx 91$--$125$ and detectable $d \approx 0.45$--$0.60$. Under the current \emph{section-level} assignment ($3$ experimental sections vs.\ $7$ control sections), effective sample size for the treatment contrast is tightly constrained by between-section variance and teacher overlap ($10$ section clusters total). Accordingly, we pre-register the exact multilevel specification on OSF/AsPredicted prior to January data collection, separate confirmatory from exploratory hypotheses, report confidence intervals and equivalence bounds under a null result (null-result insurance), and run sensitivity analyses for cross-section spillover/contamination \citep[cf.][]{rhoads2011}.
+
+\subsection{Threats to Validity and Response Biases}
+\label{sec:threats}
+\deltaTag\ Most outcomes other than the DLCI and autograder scores are self-reports collected inside a graded course, and the platform contrast is confounded with instructor. Table~\ref{tab:threats} lists the response biases and design threats expected in the main study and how each is handled. Two principles run through the table. First, every self-report that has an objective counterpart is checked against it: module correctness against the autograder, ``will attempt the bonus'' against logged bonus attempts, effort against server-side time-on-task. Second, the measurement procedure is kept \emph{identical across arms}, so a bias that cannot be removed at least does not differ between Luanti and Logisim. Biases specific to the quantum-cognition tests are treated separately in Section~A7.
+
+\begin{small}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{8.3cm}}
+\toprule
+\textbf{Threat} & \textbf{Where it arises in ArchCraft~2.0} & \textbf{Mitigation} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Threat} & \textbf{Where it arises} & \textbf{Mitigation} \\
+\midrule
+\endhead
+\bottomrule
+\caption{Threats to validity and response biases in the main study.}
+\label{tab:threats}
+\endlastfoot
+Anchoring and priming \citep{tversky1974} & DLCI performance colors the competence and confidence items that follow it. Pre-test items prime the vocabulary of later surveys. & A fixed, pre-registered battery order, identical in all ten sections. Prospective $0$--$100$ confidence is collected \emph{before} the DLCI. The order each student received is logged. DLCI item order is counterbalanced (Section~\ref{sec:method}). \\ \addlinespace[4pt]
+Memory and testing effects & The same DLCI is used pre and post, so students may remember items. Retrospective self-reports (``did your circuit work?'') are distorted by later events. & No answer key or item feedback is released after the pre-test, and papers are collected. The gap is about 14 weeks and equal across arms, so any practice effect inflates both arms equally. Self-report items ask about the \emph{current} module only and are checked against logged outcomes. \\ \addlinespace[4pt]
+Consistency bias & Students repeat last week's flag, or answer motivation items to match earlier answers. & The previous flag is hidden when a new flag is requested. Objective outcomes are primary; self-reports are secondary. \\ \addlinespace[4pt]
+Social desirability and evaluation apprehension & A graded course in which the experimental-arm instructor also designed the intervention. Students may over-report enjoyment, competence, or effort. & Consent and data collection by the research team, not instructors. SGIC-coded responses, released only after grades are posted (Section~\ref{sec:ethics}). A grade-neutrality statement is read aloud. Self-reports are cross-checked against behavior (bonus attempts, time-on-task, help requests). \\ \addlinespace[4pt]
+Acquiescence and straight-lining & Long Likert blocks (IMI, PSD, SUS) and yes/no items. & Keep the reverse-keyed items in the IMI and SUS. Add one instructed-response attention check per battery. Flag straight-lining and implausibly short completion times; report results with and without flagged cases. \\ \addlinespace[4pt]
+Satisficing and fatigue \citep{krosnick1991} & The post battery runs about 25--30 minutes and comes at the end of a demanding term. & The module flag check is capped at 90 seconds. Primary and fragile items come first (confidence, then DLCI). Completion time is logged. The battery is administered at the \emph{start} of a class session, not after a lab. \\ \addlinespace[4pt]
+Demand characteristics, Hawthorne and novelty effects \citep{mccambridge2014, clark1983} & Luanti is new and game-like. Students know they are being studied and may guess which arm is ``supposed'' to win. & Both arms receive the same neutral study description (``comparing two ways to teach the same modules''), with no expected winner. Students never see the labels ``experimental'' or ``control''. Outcomes are analyzed by timepoint, since novelty should fade by post. SUS separates usability from pedagogy. \\ \addlinespace[4pt]
+Compensatory rivalry and resentful demoralization & Logisim students may learn that other sections use a game, and try harder or disengage. & Equal resourcing and identical modules. The post-test contamination check asks about exposure to the other platform. The team may offer Luanti materials to all students after the term (to be decided). \\ \addlinespace[4pt]
+Instructor expectancy & One instructor teaches all Luanti sections and is invested in the platform. & Shared lecture slides and rubrics. A standard administration script read by research-team proctors. Programmatic autograding. Capstone rubric scoring by raters from the other arm where staffing allows. Instructors are blind to cadence and QC cell assignments. \\ \addlinespace[4pt]
+Participant diversity & Tracks (CS, NIS, ST), prior Minecraft or Luanti hours, prior programming, comfort reading technical English, and home device access all vary. & Measured at baseline as covariates. A small set of pre-registered moderators (gaming experience, prior programming). Measurement-invariance checks on IMI and Klepsch scales across arms where the sample allows. Items are piloted with think-aloud interviews before December~19. All items use arm-neutral wording (``the circuit tool you use in this course''). \\ \addlinespace[4pt]
+Environmental variation & Forms completed at home versus in the lab; network lag on the Luanti server; time of day; proximity to a module deadline; classmates seeing each other's screens. & Anchor batteries are completed in class, individually, in the same calendar week in all sections. Location, device type, and timestamp are logged. Days-to-deadline is computed from timestamps. Luanti server lag is logged. Module flags completed outside class are flagged as such. \\ \addlinespace[4pt]
+Attrition and missing data & Absences on test days; dropping the course; differential dropout by arm. & A single make-up window of 7 days, with make-up cases flagged. Attrition is reported by arm and section. Missing data are handled by multiple imputation, with a complete-case sensitivity analysis. \\ \addlinespace[4pt]
+Regression to the mean & Novice DLCI pre-test scores may sit near chance \citep{longino2006}. & Pre-test is entered as a covariate (ANCOVA-style). No analyses select students on extreme pre-test scores. \\ \addlinespace[4pt]
+Common-method variance \citep{podsakoff2003} & IMI, PSD, EVT, load, and SUS are all collected on one form at one sitting, which inflates their intercorrelations. & Primary conclusions rest on DLCI and autograder outcomes, not on correlations among self-report scales. Where possible, scales are separated in time (load at three timepoints, IMI pre and post). \\ \addlinespace[4pt]
+\end{longtable}
+\end{small}
+
+\paragraph{Administration protocol.} Every anchor battery is administered by a research-team proctor reading the same script, at the start of a regular class session, with the instructor out of the room during consent. Students work individually. For the DLCI, notes and phones are put away. All ten sections complete each battery within the same calendar week. Students are asked not to discuss items until all sections have finished. Item-level specifications, form tooling, and session order are detailed in the companion instrument outline (\texttt{proposal/instruments-outline-v2.md}).
+
+\section{Instruments}
+\label{sec:instruments}
+
+To protect student attention and prevent non-random missingness, module flag checks are capped at $\le 90$~seconds and anchor batteries run during scheduled class time ($\approx 25$--$30$~min).
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{p{3.4cm}llp{2.3cm}X}
+\toprule
+\textbf{Instrument} & \textbf{When} & \textbf{Level} & \textbf{RQ / Role} & \textbf{Notes / Source} \\
+\midrule
+Baseline survey & Pre (+ attit.\ Post) & Indiv. & Covariates / Mod. & Prior Minecraft/Luanti/Logisim/coding, track, comfort reading technical English, home device and internet access, self-efficacy, interest (Section~\ref{sec:threats}) \\
+DLCI ($\beta 1.0$, 24 items) & Pre, Post & Indiv. & RQ1 (Primary) & Herman et al.\ (2011); $\alpha=0.75$; order counterbalanced \\
+Traffic-light flags + Paas effort + 1 reflection line & Per module (standard) / mid + end (frequent) & Indiv. & RQ2, SRL, NLI & $\le 90$s budget; Paas (1992) 9-pt item; triggers remediation \\
+$0$--$100$ Confidence & Pre, Mid, Post & Indiv. & RQ2, QC & Paired with scores for bias, abs.\ accuracy, meta-$d'$ \\
+IMI + PSD + short EVT (incl.\ cost) & Pre (IMI), Post & Indiv. & RQ3 & SDT (Ryan \& Deci, 2000); Tikka et al.\ (2025); Flake et al.\ (2015); validates NLI \\
+Cognitive load (Klepsch) & 3 timepoints & Indiv. & RQ3 & Klepsch et al.\ (2017), open access, 7--8 task-level items \\
+Usability (SUS) & Post & Indiv. & RQ3 & Separates client UX friction from medium pedagogy \\
+Autograder, HDL plan, Capstone rubric & Per module / Mod.\ 9 & Group & RQ1 sec., Creativity & Programmatic test vectors + schematic/graph metrics \\
+Instructor/helper time logs & Ongoing & Team & RQ4 & Authoring, grading, support, exceptions per arm \\
+Main-study QC block & Mid, Post & Indiv. & RQ-QC (Expl.) & Design~B (2 yes/no items, 4 cells $\approx 100$/cell), short disjunction (§2), order (§7), cadence (§5) \\
+\bottomrule
+\end{tabularx}
+\caption{Master instrument schedule and burden allocation.}
+\label{tab:instruments}
+\end{table}
+
+\textbf{Form tooling decision:} \deltaTag\ Google Forms records only a submission timestamp. It does not log which question order a respondent saw, does not time individual items, and cannot randomly assign respondents to versions. It is therefore acceptable for the main study \emph{only} if every randomization (Design~B cell, $a$/$b$ order, disjunction half) is fixed in advance as a separate pre-built form version, generated by script from one template, and assigned to students by computer. The version identifier then records the condition. The alternative is a survey tool with built-in randomization and timing (e.g., LimeSurvey, or Qualtrics if an institutional license is available). The volunteer study requires per-item latency and uses a custom experiment page (e.g., jsPsych). The DLCI remains on paper unless its authors permit electronic administration. The trade-offs are compared in the companion instrument outline; the tooling team will confirm the choice before Dec~5 testing.
+
+\section{Ethics}
+\label{sec:ethics}
+
+Running research inside a graded course requires strict safeguards against coercion:
+\begin{itemize}
+  \item \textbf{DLSU Ethics Clearance:} Submitted immediately following faculty review so approval clears before January 2027.
+  \item \textbf{Third-party consent \& post-grades release:} Informed consent is administered by non-instructional research-team members. Course instructors remain blinded to consent status throughout the term, and consented, de-identified research datasets (linked via SGIC) are released to the analysis team only after final grades are posted.
+  \item \textbf{Grade neutrality \& equipoise:} Declining research participation never penalizes a student's grade; all students complete identical coursework and receive equally resourced materials and automated feedback across arms.
+  \item \textbf{Telemetry disclosure:} The consent form explicitly discloses server-side interaction logging, including the Luanti block-placement timeline mod.
+  \item \textbf{Sequential volunteer protocol:} The optional quantum-cognition study is submitted as a separate protocol within the ethics package (see Part~II).
+\end{itemize}
+
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{enumerate}
+  \item \textbf{Teacher--condition overlap:} Sir Roger teaches all three Luanti sections while Ms.\ Jiji and Sir Hiroki teach the seven Logisim sections. Medium effects cannot be statistically separated from instructor style/allegiance without strong assumptions; mitigated partly by shared lecture slides, identical rubrics, and within-section randomizations for secondary RQs.
+  \item \textbf{Non-random section assignment \& cluster power:} Student self-selection into sections and having only $3$ experimental vs.\ $7$ control sections limits causal precision at the section level.
+  \item \textbf{Uneven helper support:} Available helpers currently skew toward Luanti (roughly $3$ Luanti vs.\ $1$ Logisim, with $2$ flexible backups). Helper contact and response times will be logged per arm as a covariate/limitation.
+  \item \textbf{Telemetry asymmetry:} The Luanti block-placement timeline mod has no direct Logisim \texttt{.circ} keystroke equivalent and therefore characterizes process dynamics within the Luanti arm only.
+  \item \textbf{Process visibility $\neq$ AI immunity:} While Luanti builds are harder to synthesize wholesale than XML \texttt{.circ} files, Lua scripts and schematics remain machine-readable; timeline logs document construction process rather than guaranteeing absence of external assistance.
+  \item \textbf{DLCI coverage gaps \& pretest floor:} The DLCI lacks dedicated ALU and Mealy/Moore design items (and includes $2$ RAM items outside Modules~1--8), and novice pre-tests may sit near chance (Longino, 2006).
+  \item \textbf{JOL reactivity:} Repeated module flags may alter students' calibration independently of the construction medium (explicitly probed via randomized flag cadence).
+  \item \textbf{Self-report biases:} Social desirability, demand, novelty, and consistency effects cannot be removed from self-reports in a graded course. They are reduced and, where possible, checked against behavioral logs (Section~\ref{sec:threats}), but secondary self-report outcomes should be read with this caveat.
+\end{enumerate}
+
+\section{Timeline and Team Roles}
+\label{sec:timeline}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+\textbf{Milestone} & \textbf{Deliverable} & \textbf{Owners / Notes} \\
+\midrule
+\textbf{Nov 21, 2026} & Main proposal + Beamer slides ready for Sir Roger, Ms.\ Jiji, Sir Hiroki & Roan, Lorenz, Team \\
+\textbf{Nov 28, 2026} & Standard module templates done (Luanti + Logisim); Mineclonia gate go/no-go spike; Logisim JAR pinned & Enzo, Clive, Diane (Modules); Justin (Tooling) \\
+\textbf{Dec 5, 2026} & Standard testing of modules; multiplayer verification (or trigger role-split fallback); pilot 90s module flag form & Team / chosen testers \\
+\textbf{Dec 19, 2026} & All course materials, handbooks, videos, autograders, ethics \& OSF pre-registration finalized & Full Team \\
+\textbf{Jan 2027} & 2nd Term AY 2026--2027 begins: Week~0 consent, SGIC, baseline, DLCI pre-test & Research team + Instructors \\
+\bottomrule
+\end{tabularx}
+\caption{Pre-term milestone schedule aligned with \texttt{TASKS.md}.}
+\label{tab:timeline}
+\end{table}
+
+\textbf{Immediate approvals/requests (long lead time):} (1) Email Herman, Zilles, and Loui requesting DLCI $\beta 1.0$ access, electronic administration, pre/post re-use, and item-order counterbalancing permission; (2) Confirm pre/mid/post in-class testing time with Ms.\ Jiji and Sir Hiroki; (3) Meet Sir Roger regarding grading alignment, ethics route, and volunteer incentive structure.
+
+\section{Expected Contributions}
+\label{sec:contributions}
+
+\begin{enumerate}
+  \item \textbf{Controlled classroom evidence:} A full-term comparison of a voxel environment against an active, equally scaffolded simulator on a validated concept inventory, addressing the $81\%$ uncontrolled-study gap.
+  \item \textbf{Zero-licence open delivery model:} Complete curriculum, server-side Luanti mods, and Logisim autograding scripts released openly (\texttt{github.com/DLSU-Archcraft}).
+  \item \textbf{Calibration \& PSD/SDT validation:} Empirical evidence separating engagement from metacognitive calibration, plus validation of ArchCraft~1's NLI reflection pipeline against measured IMI scores.
+  \item \textbf{Sustainability ledger:} Quantified authoring, delivery, and tooling cost-benefit data for single-instructor scalability.
+  \item \textbf{Null-result insurance:} Pre-registered confidence intervals and equivalence bounds ensure the study remains informative even if conceptual gains between arms show parity.
+\end{enumerate}
+
+\section{Dissemination}
+\label{sec:dissemination}
+The primary educational evaluation paper targets \textbf{Persuasive 2028} (default venue due to term timing) or comparable computing-education/HCI venues. The companion quantum-cognition paper targets \textit{Learning and Motivation} (Special Issue on Quantum Cognition) or an equivalent cognitive science venue.
+
+%==============================================================================
+\bibliographystyle{apalike}
+\bibliography{references}
+
+%==============================================================================
+\appendix
+\section{Standard Module Template and 4-Step Fading Sequence}
+\label{app:modules}
+Each of Modules~1--8 is delivered identically in concept sequence across Luanti/Mineclonia and Logisim-Evolution:
+\begin{enumerate}
+  \item \textbf{Circuit Blueprint:} Common truth table, timing diagram, or algebraic specification.
+  \item \textbf{Four-Step Faded Examples ($\sim 5$ items):} (Step~1) Fully worked follow-along; (Step~2) Completion problem with 1--2 connections blanked; (Step~3) Half-scaffolded completion problem; (Step~4) Open specification problem.
+  \item \textbf{Applied Scenario:} Real-world framing problem matched across arms.
+  \item \textbf{Escape-Style Group Puzzle:} Collaborative problem requiring logic synthesis under constraints (with externalized role split if multiplayer fallback is invoked).
+\end{enumerate}
+
+\section{Capstone Demo Proposal Catalog (Representative Menu)}
+\label{app:demos}
+To populate $12+$ non-repeating choices per section (up to $8$--$10$ groups/section): (1--3) \emph{State-Machine Control:} Four-way smart traffic intersection (ALU count comparator + FSM), multi-track train-station phase scheduler, elevator floor-request arbitrator; (4--6) \emph{Educational Math Minigames:} Randomized binary-addition challenge game, timed two's-complement conversion duel, ALU opcode quiz machine; (7--9) \emph{Circuit Optimization Visualizers:} K-map vs.\ NAND/NOR gate-reduction demonstrator, carry-lookahead vs.\ ripple-carry latency comparator, multiplexer-based function synthesizer; (10--12+) \emph{Digital Systems:} Vending-machine change FSM, digital combination lock with lockout timer, 4-bit scorekeeping scoreboard controller, plus instructor-approved student proposals.
+
+\section{DLCI \texorpdfstring{$\beta 1.0$}{beta 1.0} Mapping to ArchCraft~2.0 Modules}
+\label{app:dlci}
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lclX}
+\toprule
+\textbf{DLCI Concept} & \textbf{Items} & \textbf{DLCI $\beta 1.0$ Item \#s} & \textbf{Mapped ArchCraft~2.0 Module(s)} \\
+\midrule
+Boolean operators & 7 & 1, 5, 8, 9, 19, 20, 21 & Module~1 (Gates) \& Module~2 (Combinational) \\
+Number bases & 2 & 3, 16 & Module~1 (Binary representation) \\
+Two's complement & 4 & 10, 14, 22, 23 & Module~7 (Binary arithmetic \& overflow) \\
+Decoders \& multiplexers & 3 & 4, 11, 24 & Module~3 (Mux/Demux) \& Module~4 (Enc/Dec) \\
+States \& flip-flops & 4 & 2, 6, 17, 18 & Module~6 (Flip-flops; items 18/19 counterbalanced) \\
+Time dependence of state & 2 & 7, 15 & Module~5 (Sequential logic \& timing) \\
+RAM inputs \& outputs & 2 & 12, 13 & \textit{Beyond Modules 1--8 (flag as surplus unless covered in Mod.\ 6/9)} \\
+\midrule
+\textbf{Course gaps in DLCI} & --- & \textit{None in DLCI} & Module~8 (4-bit/8-bit ALU) \& Module~9 (FSM Capstone) assessed via autograder + HDL rubric \\
+\bottomrule
+\end{tabularx}
+\caption{Full 24-item DLCI coverage across the 9-module union.}
+\label{tab:dlci}
+\end{table}
+
+\section{Consent and Self-Generated ID Code (SGIC) Specification}
+\label{app:consent}
+\begin{itemize}
+  \item \textbf{Main-Study Consent Highlights:} Administered by third party; grade-neutral; covers pre/post DLCI, module flags, motivation/load/usability surveys, autograded artifacts, and server-side Luanti block-placement timeline logging; data dissociated via SGIC and released to researchers only after final grades post.
+  \item \textbf{SGIC Recipe (to lock pre-term):} Deterministic 6--8 character student-reproducible token (e.g., first two letters of mother's first name + birth month two-digit + last two digits of student ID + birth city initial), verified for collision rate during Dec~5 testing.
+\end{itemize}
+
+\newpage
+%==============================================================================
+\part*{Part II: Sequential Addendum --- Volunteer Quantum-Cognition Study}
+\addcontentsline{toc}{part}{Part II: Sequential Addendum --- Volunteer Quantum-Cognition Study}
+%==============================================================================
+
+\noindent\textit{Note: This addendum describes an optional, research-team-administered companion study (Paper~2) submitted as a separate protocol alongside the main study, kept separate to avoid burdening main-course instruction.}
+
+\section*{A1. Motivation: Why Quantum Cognition for Interactive Learning}
+\addcontentsline{toc}{section}{A1. Motivation}
+Interactive digital-logic learning repeatedly asks students to evaluate their own understanding (confidence ratings, traffic-light flags, ``is my circuit right?''). Classical probability models treat those self-judgments as passive readouts of a fixed latent state. Quantum probability theory \citep[QPT;][]{pothos2022} models judgment as a \emph{measurement event} in Hilbert space (making no claim about quantum physical processes in neural tissue): answering one question can alter the cognitive perspective for the next (\textbf{order effects}), frequent intermediate judgments can freeze belief updates (\textbf{Quantum Zeno effect}), and paired judgments may resist factorization (\textbf{contextuality / entanglement-like correlation}). Moreover, voxel circuit building asks learners to combine everyday game concepts with formal logic concepts (\textit{gate}, \textit{latch}, \textit{clock}, \textit{torch}), directly echoing conceptual-combination phenomena where quantum models yield sharp empirical tests (Aerts \& Gabora, 2005; Bruza, Wang, \& Busemeyer, 2015).
+
+\section*{A2. The Gap}
+\addcontentsline{toc}{section}{A2. The Gap}
+\citet[][§3.6]{brikho2026} states explicitly: \emph{``At present, no empirical evidence demonstrates entanglement-like cognitive-motivational states in educational settings.''} A survey of 18 recent papers in the \textit{Learning and Motivation} special issue confirms that empirical studies overwhelmingly apply quantum terms metaphorically while analyzing data with conventional ANCOVAs—none test classical correlation bounds (CHSH / Contextuality-by-Default), fit Hilbert-space models, or test the parameter-free QQ equality. ArchCraft~2.0 + its volunteer study provides the first formal test of these constraints inside a real STEM course, yielding a publishable contribution even under a null result.
+
+\section*{A3. Why Quantum Models: Contrast with Classical Accounts}
+\addcontentsline{toc}{section}{A3. Why Quantum Models}
+\deltaTag\ Classical learner models, including latent-trait and item-response models, knowledge tracing, and standard self-report analysis, share one assumption: before any question is asked, the student already \emph{holds} a definite value for every quantity of interest (mastery, confidence, intention to persist). Under this assumption, a quiz item, confidence rating, or traffic-light flag is a passive \emph{readout}. Correlations between answers come from shared causes, such as a latent competence factor, a shared instructor, or a shared section.
+
+Quantum probability theory \citep{pothos2022} drops this assumption. Making no claim about quantum processes in the brain, it represents a judgment state as a vector that a question \emph{projects} onto an answer. The answer is partly constructed by the act of asking, and questions need not be compatible with one another. Classical models can usually be extended with extra parameters (priming, fatigue, context-specific distributions) to fit any single context or order effect \emph{after the fact}. The case for quantum models is that they predict, \emph{before seeing the data}, which constraints those effects must obey. A classical extension has no reason to predict them. The test is therefore falsifiable and not merely descriptive.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.7cm}XX}
+\toprule
+\textbf{Phenomenon} & \textbf{Classical account} & \textbf{Quantum account and a priori constraint} \\
+\midrule
+Question order & Order should not matter. Observed effects need a separate fitted priming or context term for each order. & Incompatible questions do not commute. The parameter-free \textbf{QQ equality} \citep{wang2014} predicts how the order effects must balance. \\
+Repeated self-assessment & Each flag reads off a fixed state. Frequency changes only noise. & Each judgment collapses the state. More frequent judgments \textbf{slow genuine change} \citep[Quantum Zeno;][]{yearsley2016}. \\
+Deciding before testing a circuit & The law of total probability: the ``outcome unknown'' choice must fall between the ``pass'' and ``fail'' choices. & Interference between unresolved outcomes allows the unknown-outcome choice to fall \textbf{outside} that range (disjunction effect). The test needs a choice attractive under \emph{both} outcomes (asking for a review of the circuit), otherwise no violation is possible. \\
+Circuit confidence $\times$ motivation & Any correlation comes from a common cause (e.g., latent competence). The CHSH sum satisfies $S \le 2$. & Non-separable (entangled) states allow $S > 2$, with $2\sqrt{2}$ as the upper bound. A violation surviving CbD correction \citep{dzhafarov2016} rules out every common-cause model, but not direct influence of one answer on the other within the same student (Section~A7.3). \\
+Dual-meaning vocabulary (\textit{gate}, \textit{latch}, \textit{clock}, \textit{torch}) & Each word's sense is chosen independently or through a shared bias. & Senses in a novel compound (\textit{clock latch}) may be selected \textbf{jointly} and contextually. \\
+\bottomrule
+\end{tabularx}
+\caption{Classical and quantum accounts of judgments that arise in interactive computer-architecture learning.}
+\label{tab:qc-vs-classical}
+\end{table}
+
+Computer architecture is a suitable domain for these tests for three reasons. First, its vocabulary is ambiguous by design: in Luanti, a redstone torch \emph{is} a NOT gate. Second, its construction tasks leave students with \emph{unverified} artifacts: an untested adder is neither known-correct nor known-broken, and decisions are made in that state. Third, the course already depends on frequent self-judgments (module flags, pre/mid/post confidence) whose measurement effects can be manipulated at no added cost.
+
+\section*{A4. Practical Implications}
+\addcontentsline{toc}{section}{A4. Practical Implications}
+\deltaTag\ The practical value of the quantum account follows from two claims: \textbf{(i) asking constructs the answer}, so every prompt is also an intervention; and \textbf{(ii) cognitive and motivational states may not be separable}, so acting on or measuring one affects the other. Each implication below states what a classical model prescribes, what a quantum model prescribes instead, and how ArchCraft~2.0 tests the difference.
+
+\begin{enumerate}
+  \item \textbf{Self-monitoring prompts as persuasive design.} In PSD, \emph{self-monitoring} is a Primary Task Support feature \citep{tikka2025}. Under a classical model, the wording and order of self-monitoring prompts are irrelevant: they reveal intentions the student already has. Under a quantum model, prompt order is a \emph{design lever}. For example, asking ``Could you explain this circuit to a teammate?'' \emph{before} ``Will you attempt the optimization bonus?'' may change the bonus decision itself. Persuasive systems could then sequence their prompts to support competence and persistence, with order treated as part of the intervention. \emph{Tested by:} order randomization (QQ equality) and Design~B.
+
+  \item \textbf{Check-in frequency in learning systems.} Classical models favor more frequent self-assessment, because more readouts mean better estimates. The Zeno account predicts that check-ins that are too frequent \emph{freeze} self-assessed mastery, slowing the belief updates that remediation is meant to cause. This gives an evidence-based answer to a design choice every course and tutoring system already makes: how often to ask learners how they are doing. \emph{Tested by:} standard (end-of-module) vs.\ frequent (mid- and end-of-module) flag cadence (main study) and the controlled Zeno debugging task (volunteer study).
+
+  \item \textbf{Adaptive tutors and knowledge tracing.} Classical knowledge tracing stores one mastery value per skill, with motivation modeled separately or not at all. If cognitive and motivational states are non-separable, a tutor that learns ``I don't feel competent'' should also revise its estimate of the student's circuit correctness, in a way no common-cause model reproduces. Each prompt should also be treated as an \emph{action} with consequences, not a free observation. This extends the measurement-collapse concern raised for knowledge tracing by \citet{wang2027}. \emph{Tested by:} Design~B CHSH with CbD correction, benchmarked against latent-factor and cross-lagged classical rivals.
+
+  \item \textbf{Instructor questioning.} When a student announces that a circuit is finished, ``Are you sure it works?'' and ``Walk me through the carry'' are not neutral probes of the same fixed confidence. Under the quantum account they may produce different confidence states and different next actions. A positive result gives instructors evidence, beyond intuition, that their choice of question is itself an intervention. \emph{Tested by:} disjunction items and QQ pairs.
+
+  \item \textbf{Instrument design and interpretation.} If judgments are order-dependent, an SDT competence score collected immediately after the DLCI does not measure the same quantity as one collected before it. Instrument order must then be designed, randomized, and reported. A red flag may be partly produced by \emph{when} it was asked, not only reported by it. This affects how ArchCraft~2.0's own calibration indices are interpreted (Section~\ref{sec:instruments}).
+\end{enumerate}
+
+\paragraph{Value of a null result.} If $S \le 2$ after CbD correction and the QQ and Zeno predictions fail, the study provides the first direct evidence that cognitive and motivational judgments in a STEM course \emph{can} be treated as separable, fixed-state quantities. That result would support the practice of measuring them with independent scales (DLCI, IMI/SDT), designing motivational and instructional interventions separately, and the fixed-state assumption behind knowledge tracing. Each of these practices is common today, but none has been tested directly.
+
+\paragraph{Scope of claims.} Implications 1, 2, 4, and 5 require only order, context, or Zeno effects, which are better established in the judgment literature and easier to detect. Entanglement (implication 3) is the strongest and riskiest claim: it is the only one asserting that cognition and motivation cannot be modeled as separate quantities at all. It is reported as exploratory, and the classical rivals are fitted first \citep[§4.1]{brikho2026}.
+
+\section*{A5. Exploratory Research Questions}
+\addcontentsline{toc}{section}{A5. Exploratory Research Questions}
+All quantum-cognition hypotheses are pre-registered as \textbf{exploratory} \citep[following][§4.1: fit classical models first, examine residuals, then test quantum constraints]{brikho2026}:
+\begin{enumerate}
+  \item \textbf{Order effects / QQ equality:} Do incompatible binary judgment pairs satisfy the parameter-free QQ equality? The primary test is one pre-registered volunteer pair, asked consecutively with no intervening items, as the derivation assumes \citep{wang2014}. DLCI items 18/19 give a secondary test.
+  \item \textbf{Zeno / Cadence:} Does higher measurement frequency slow conceptual or debugging belief updates both in-course (cadence) and in a controlled debugging task? A schedule effect alone is a behavioral result: classical anchoring also predicts it. A Zeno interpretation requires the quantum model to beat a parameter-matched classical anchoring model on held-out data.
+  \item \textbf{Disjunction:} Does the unknown-outcome choice fall outside the range of the pass and fail choices?
+  \item \textbf{Concept combination:} Do combined-concept \emph{membership} rates exceed a component rate (overextension), and do combined-concept \emph{typicality} ratings exceed both component ratings (enhancement)? The two are separate outcomes: typicality is not a probability, so the intersection bound applies only to membership.
+  \item \textbf{Cognitive $\times$ Motivational Contextuality (Design~B, in Main Study):} Does the joint distribution of circuit confidence and motivational commitment violate Bell/CHSH bounds after Contextuality-by-Default \citep[CbD;][]{dzhafarov2016} marginal correction?
+  \item \textbf{Concept-Combination Contextuality (Design~A, Volunteer Study):} Do Luanti students—who daily hold game and logic senses together—show stronger concept-combination contextuality than Logisim students?
+\end{enumerate}
+
+\section*{A6. Design and Item Allocation}
+\addcontentsline{toc}{section}{A6. Design and Item Allocation}
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{llX}
+\toprule
+\textbf{Paradigm / Measure} & \textbf{Study} & \textbf{Design \& Rationale} \\
+\midrule
+Order randomization (§7) & Main & Two DLCI/item orders per student; zero extra burden \\
+Flag cadence (§5 Zeno) & Main & Standard (end of module) vs.\ frequent (mid + end of module), randomized by group within section \\
+Design~B: Cognitive $\times$ Motivational CHSH & \textbf{Main} & 2 yes/no items per student ($a_1$: circuit correct? / $a_2$: could explain? $\times$ $b_1$: attempt bonus? / $b_2$: feel competent?); 4 cells $\times \approx 100$ students needed for SE $\approx \pm 0.2$ \\
+Disjunction (§2, short) & Main & 3 items split across random halves (pass/fail vs.\ unknown outcome). Choice: ask a helper to look over the circuit (plausible under both outcomes); used only if both known-outcome rates are $\ge 0.5$ in the Dec~5 pilot \\
+Design~A: Ambiguous logic-vocab pairs & \textbf{Volunteer} & Primed word combinations (e.g., \textit{clock latch}, \textit{torch gate}); CbD analysis \\
+Concept combination (§1) & Volunteer & $\sim 6$ items; membership and typicality as separate outcomes; three rounds in counterbalanced order (combined-first included); picture style standardized, familiarity rated \\
+Per-item latency (§6) & Volunteer & Custom web form logging millisecond response-time dynamics \\
+Controlled Zeno task & Volunteer & \citet{yearsley2016} style: vary intermediate judgment count during circuit debugging; clue strengths rated by non-participants; passive Bayesian, classical anchoring, and quantum Zeno models compared (exploratory) \\
+QQ pairs (primary QQ test) & Volunteer & 2--3 counterbalanced incompatible binary pairs, each asked consecutively; one pair pre-registered as primary \\
+Full Disjunction (§2) & Volunteer & Complete within-subject disjunction paradigm \\
+\bottomrule
+\end{tabularx}
+\caption{Allocation of quantum-cognition paradigms across Main and Volunteer studies.}
+\label{tab:qc-alloc}
+\end{table}
+
+\deltaTag\ \textbf{Design~B is the CHSH test, not a QQ test.} The $a$/$b$ order in Design~B is randomized to detect and correct signaling (CbD), not to compute the QQ statistic. The fillers between $a_i$ and $b_j$ are deliberate (Section~A7.3) and would break the QQ assumption of consecutive questions, so the QQ equality is never computed from Design~B data.
+
+\deltaTag\ \textbf{Separate power per test.} Each test has its own sample-size check, by simulation with the A7.1 pipeline: QQ (joint cells per order), disjunction (at the pilot pass/fail rates), CHSH (CI width of $S$ at $\approx 100$/cell), concept combination (per-item binomial CIs), and Zeno and Design~A (model recovery). A test whose models cannot be told apart at the planned $N$ is reported as exploratory.
+
+\textbf{Classical rivals (per Brikho, 2026):} Design~B and Design~A analyses must test CbD signaling shifts first and benchmark against classical separable models (latent competence factor, section/arm shared context, and cross-lagged developmental coupling). \todo{Verify two background citations recalled from memory before final paper submission: Aerts \& Sozzo (2011) and Bruza, Kitto, Nelson, \& McEvoy (2009).}
+
+\section*{A7. Ruling Out Classical Explanations}
+\addcontentsline{toc}{section}{A7. Ruling Out Classical Explanations}
+\deltaTag\ Classical effects such as fatigue, anchoring, and shared competence are real and will be present in the data. The design does not try to remove them. It tries to make classical and quantum explanations \emph{predict different outcomes}, and it fits the classical explanations first. A quantum interpretation is considered only for patterns that survive this step.
+
+\subsection*{A7.1 Cross-Cutting Safeguards}
+\begin{itemize}
+  \item \textbf{Teacher--arm confound:} Only the within-section randomizations (question order, flag cadence, Design~B cells) are treated as causal tests. Luanti vs.\ Logisim contrasts remain hypothesis-generating.
+  \item \textbf{Forking paths:} Each test, its statistic, and its decision rule are pre-registered. Mid-term data serve as \emph{discovery}. Post-test data come from the same students on the same cell, so they test \emph{persistence}, not independent replication: both checkpoints are analyzed in one model with a student random effect. An effect counts only if it appears at both.
+  \item \textbf{Model recovery:} Before the freeze, data simulated from each classical and quantum model at the planned $N$ are fitted with all models, to estimate how often the generating model wins. This shows whether the planned sample can separate the models at all.
+  \item \textbf{Analyst bias:} Analysis code is written and frozen on simulated or label-shuffled data before the real data are opened.
+  \item \textbf{Pipeline false-positive rate:} Data are simulated from a purely classical model (latent competence, noise, realistic missingness) and run through the full pipeline to confirm that it rarely reports a non-classical result.
+  \item \textbf{Demand effects:} Consent describes the study generically (``how students make judgments about their work''). Instructors are blind to cell and cadence assignments, and all assignment is done by computer.
+  \item \textbf{Careless responding:} Attention checks, straight-lining detection, and response latency where the custom form permits. Results are reported with and without flagged cases.
+  \item \textbf{Volunteer self-selection:} Volunteers and non-volunteers are compared on DLCI pre-test, arm, and IMI. Structural tests (CHSH, QQ) are less sensitive to selection, but the comparison is reported.
+  \item \textbf{Fair model comparison:} Classical and quantum models are given equal numbers of free parameters and compared on held-out (cross-validated) prediction, not in-sample fit.
+\end{itemize}
+
+\subsection*{A7.2 Test-Specific Classical Rivals}
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.2cm}X}
+\toprule
+\textbf{Test} & \textbf{Classical rivals} & \textbf{Mitigation} \\
+\midrule
+Order / QQ equality & Fatigue; item position; learning within the test (one item teaching the next) & Counterbalanced adjacent pairs; \textbf{compatible control pairs} that should show no order effect (negative control). Some classical models can also produce QQ-consistent order effects \todo{verify: Kellen, Singmann \& Batchelder, 2018}, so QQ is treated as necessary, not sufficient, evidence. \\
+Zeno / flag cadence & Consistency bias (repeating the last answer); survey fatigue in frequent-cadence groups; more flags triggering more remediation & \textbf{Previous flag hidden} when a new flag is requested; remediation access identical across cadences; compliance logged. Zeno predicts slower change in \emph{judgment} with \emph{unchanged} DLCI gains; a learning difference points to a classical cause. The volunteer Zeno task uses a time- and attention-matched filler task as control, and fits a classical anchoring model (each reported rating pulls the next toward itself) as the main rival. \\
+Disjunction & Cell-level group differences; wording differences; reason-based choice; ambiguity aversion & Choice attractive under both known outcomes (pilot gate: both rates $\ge 0.5$); stated choice compared with logged help requests; within-section randomization; identical wording apart from the outcome clause; the unknown-outcome rate must fall outside the pass/fail range with a 95\% CI excluding it; within-subject version, with spaced items, in the volunteer study. \\
+Design~A (vocabulary) & Sense familiarity (Luanti students encounter \textit{torch} = NOT gate more often) & Baseline sense-familiarity measure as covariate; CbD correction; arm contrast exploratory. \\
+\bottomrule
+\end{tabularx}
+\caption{Classical rival explanations and mitigations for each quantum-cognition test.}
+\label{tab:qc-rivals}
+\end{table}
+
+\paragraph{Design~B and Bell-test loopholes.} No common cause (competence, acquiescence, instructor) can push the CHSH statistic above the classical bound. The threats are therefore not shared traits but the classroom analogues of the loopholes in physical Bell tests:
+\begin{itemize}
+  \item \textbf{Signaling (locality):} The wording of question $b$ may shift answers to question $a$. Addressed by CbD correction \citep{dzhafarov2016} and by randomizing, and logging, which item of the pair is presented first.
+  \item \textbf{Fair sampling (detection):} Differential non-response across cells can create spurious correlations. Items are required, with a separately coded ``prefer not to answer'' option. Response rates are reported per cell, and worst-case bounds are computed for missing responses.
+  \item \textbf{Freedom of choice:} Cells are assigned by computer and hidden from instructors.
+  \item \textbf{Memory:} Mid and post responses come from the same students. Standard errors are cluster-robust by student, and the two checkpoints are analyzed as a repeated measure (discovery and persistence), not as independent replications.
+  \item \textbf{Communication:} Responses are given individually in-session, so peers cannot coordinate answers. This does not cover the student's own consistency (Section~A7.3).
+\end{itemize}
+
+\subsection*{A7.3 Response Biases: Noise Versus False Signal}
+\deltaTag\ The response biases of Section~\ref{sec:threats} matter differently for the quantum-cognition tests. They fall into two classes.
+
+\paragraph{Trait-like biases can hide an effect but not create one.} Social desirability, acquiescence, overconfidence, and participant diversity behave like stable properties the student carries into every question. Formally, they are hidden variables, and any mixture of classical respondents still satisfies $S \le 2$. These biases reduce power. Heterogeneity can also \emph{mask} a real effect when subgroups with opposite-sign correlations cancel. They are handled by covariates and pre-registered subgroup checks (gaming experience, prior programming), not by changes to the CHSH design. Acquiescence is estimated from a balanced pair of yes/no filler items, one of which is reverse-keyed. The Design~B items themselves keep fixed wording so that the four cells stay comparable.
+
+\paragraph{Context-driven biases can create a false signal.} Priming, anchoring, consistency, memory, and demand effects change an answer depending on \emph{which} questions were asked or \emph{what} was answered before. The most serious for Design~B is \textbf{within-student consistency}. In a physical Bell test the two measurements are spatially separated. Here, one student answers both questions and can adjust the second answer to the first. A purely classical rule (``answer $b$ the same as $a$, except for the $(a_2, b_2)$ pair, where answer the opposite'') produces $S = 4$, above the quantum bound, while leaving every marginal unchanged \citep[a Popescu--Rohrlich correlation;][]{popescu1994}. CbD correction does not detect it, because no marginal shifts. Three consequences follow:
+\begin{itemize}
+  \item A CbD-corrected $S > 2$ is interpreted as evidence of \textbf{contextual, non-separable judgment}, not of non-locality. This matches how concept-combination studies interpret their violations.
+  \item The quantum model must also outperform an explicit \textbf{classical consistency model}, in which the second answer depends on the first answer and on the item pair, fitted with matched parameters (Section~A7.1).
+  \item The design limits consistency: $a_i$ and $b_j$ are never adjacent; at least three course-content filler items separate them; their order is randomized and logged; and the first answer is not visible when the second is given.
+\end{itemize}
+
+\paragraph{Classical ignorance is the null hypothesis.} A student with a yellow flag or an untested circuit may simply \emph{not know} a fact that is already determined. Ignorance over definite values is exactly the hidden-variable model. It obeys the law of total probability and $S \le 2$. Every quantum test in this addendum is therefore a test against classical ignorance. Uncertainty alone, however large, is never treated as evidence of superposition.
+
+\paragraph{Some biases are the phenomena under study.} Question-order effects and the disjunction effect are called biases in classical accounts and are lawful predictions in quantum accounts. To prevent post hoc relabeling, the pre-registration lists, item by item, which effects are nuisances to be controlled and which are hypotheses to be tested. Order, priming, and memory are nuisances for the main study. Order effects (QQ), the disjunction effect, and Zeno slowing are hypotheses for QSPIN. Consistency, desirability, acquiescence, fatigue, and environment are nuisances in both.
+
+\subsection*{A7.4 Pre-Registered Evidence Criteria}
+A result is interpreted as supporting a quantum account only if:
+\begin{itemize}
+  \item \textbf{CHSH:} the CbD-corrected statistic exceeds the classical bound with its lower 95\% CI above the bound, at \emph{both} mid and post, \emph{and} the quantum model outperforms the classical consistency model of Section~A7.3. A violation meeting these criteria is reported as contextuality of judgment, not non-locality.
+  \item \textbf{QQ:} an order effect is present, the QQ equality is not rejected, \emph{and} the compatible control pairs show no order effect.
+  \item \textbf{Zeno:} the cadence effect on judgment change survives hiding the previous flag, DLCI gains do not differ by cadence, \emph{and} in the volunteer task the quantum Zeno model outperforms the classical anchoring model on held-out data.
+  \item \textbf{Disjunction:} the unknown-outcome rate falls outside the pass/fail range with a 95\% CI excluding it. This counts against the law of total probability; it supports a quantum model specifically only if that model also wins the held-out comparison.
+  \item \textbf{Concept combination:} membership overextension and typicality enhancement are reported separately, per item, with the round-order condition as a covariate.
+  \item \textbf{Model comparison:} the quantum model outperforms a parameter-matched classical model on held-out data.
+\end{itemize}
+If none of these criteria are met, the conclusion is that classical separable models are adequate for these judgments, a result that remains publishable (Section~A4).
+
+\subsection*{A7.5 Instrument Requirements (Fixed Before December 19)}
+\begin{enumerate}
+  \item The previous traffic-light flag is not displayed when a new flag is requested.
+  \item The $a$/$b$ presentation order within each Design~B pair is randomized and logged.
+  \item Design~B and disjunction items are required, with a ``prefer not to answer'' option.
+  \item One to two compatible control pairs accompany the QQ test pairs.
+  \item \deltaTag\ The two questions of each QQ pair are consecutive, with no intervening item.
+  \item \deltaTag\ Zeno clues are rated for direction and strength by non-participants before the freeze.
+  \item Remediation access is independent of flag cadence.
+  \item Attention-check items are included in mid and post forms.
+  \item \deltaTag\ Design~B items are separated by at least three filler items and are never on the same screen.
+  \item \deltaTag\ A balanced yes/no filler pair (one reverse-keyed) estimates acquiescence.
+  \item \deltaTag\ Self-reports with an objective counterpart are linkable to it by SGIC: $a_1$ to the module autograder result, $b_1$ to the logged bonus attempt, and the disjunction choice to logged help requests.
+  \item \deltaTag\ Student-facing materials never use the words ``quantum'', ``entanglement'', or ``bias''.
+\end{enumerate}
+
+\section*{A8. Participants, Recruitment, and Incentive}
+\addcontentsline{toc}{section}{A8. Participants, Recruitment, and Incentive}
+\begin{itemize}
+  \item \textbf{Recruitment:} Research team (not course instructors) recruits volunteers across \emph{both} Luanti and Logisim arms (approved by Sir Roger; confirm with Ms.\ Jiji and Sir Hiroki). Target uptake: $15$--$30\%$ ($\approx 60$--$120$ volunteers).
+  \item \textbf{Incentive \& Non-Research Alternative:} Sir Roger approved a small course-point incentive stub (or personal non-grade reward). Because ethics boards prohibit coercive grade-only incentives, if course points are used, an \textbf{equivalent non-research alternative} (e.g., completing a short ungraded reflection or practice logic worksheet of equal duration) must earn the exact same points.
+  \item \textbf{Data Linkage:} Volunteers provide separate consent and link their custom-form responses to main-study DLCI/arm/cadence records via their anonymous SGIC.
+\end{itemize}
+
+\section*{A9. Ethics, Limitations, and Timeline}
+\addcontentsline{toc}{section}{A9. Ethics, Limitations, and Timeline}
+Submitted as a separate protocol within the January ethics application. Key limitations include volunteer self-selection (acceptable for structural/model-comparison tests, though limiting cross-arm Design~A generalization alongside the teacher overlap) and sample-size limits for multi-cell CHSH (which is why Design~B remains in the $400$-student main cohort). Instrument build (custom latency form) and Zeno task piloting finalize by Dec~19, 2026 alongside main materials.
+
+\end{document}

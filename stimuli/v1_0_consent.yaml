@@ -1,0 +1,25 @@
+# V1.0 — privacy notice, consent, SGIC, grade-neutrality, background (HANDOFF §2; OL §4, §4.3, §6; A8)
+# All wording is pending from the research team + ethics adviser (HANDOFF §9, §10).
+
+privacy_notice:
+  item_id: v10_privacy_notice
+  text: "TODO(ethics): data-privacy notice (PH Data Privacy Act 2012 template)"
+  source: "HANDOFF §10"
+
+consent:
+  item_id: v10_consent
+  text: "TODO(ethics): separate consent statement"
+  options:
+    - "TODO(ethics): consent option (agree)"
+    - "TODO(ethics): consent option (decline)"
+  source: "HANDOFF §2 V1.0"
+
+sgic:
+  item_id: v10_sgic
+  prompt: "TODO(research): SGIC recipe and entry instructions"
+  source: "HANDOFF §10 (SGIC recipe open)"
+
+grade_neutrality:
+  item_id: v10_grade_neutrality
+  text: "TODO(ethics): grade-neutrality statement"
+  source: "HANDOFF §2 V1.0"

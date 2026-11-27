@@ -1,0 +1,12 @@
+:root {
+  --fg: #1d1f23;
+  --bg: #fbfbf9;
+  --muted: #5d636b;
+  --accent: #2f5d8a;
+}
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body { font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+#app { min-height: 100vh; }
+.item { max-width: 40rem; margin: 0 auto 1.5rem; text-align: left; }
+.jspsych-btn { font-size: 16px; padding: 0.5rem 1.1rem; }
+.stop { max-width: 32rem; margin: 20vh auto; padding: 0 16px; color: var(--muted); }

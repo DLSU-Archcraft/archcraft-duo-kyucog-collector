@@ -1,0 +1,23 @@
+# Slot layout (HANDOFF §2.1, proposed default pending QC-lead sign-off).
+# B1..B3 are filled from the assignment's block_order; R* are V1.3 rounds, D* are V1.6 items.
+# `implemented: false` slots are skipped by the M0 demo build.
+
+slots:
+  - { slot: V1.0, implemented: true }
+  - { slot: V1.1, implemented: false }
+  - { slot: R1, implemented: false }
+  - { slot: B1, implemented: true }
+  - { slot: R2, implemented: false }
+  - { slot: D1, implemented: false }
+  - { slot: B2, implemented: true }
+  - { slot: R3, implemented: false }
+  - { slot: D2, implemented: false }
+  - { slot: B3, implemented: true }
+  - { slot: D3, implemented: false }
+  - { slot: V1.3-post, implemented: false }
+  - { slot: V1.7, implemented: true }
+
+# Contiguous blocks that are counterbalanced into B1..B3.
+counterbalanced_blocks: [V1.2, V1.4, V1.5]
+# Blocks the M0 demo can actually render. Others become a skipped slot.
+implemented_blocks: [V1.4]

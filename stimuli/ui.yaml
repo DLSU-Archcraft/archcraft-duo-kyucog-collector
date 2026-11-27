@@ -1,0 +1,23 @@
+# Participant-facing interface text.
+# Owner: research team (HANDOFF §9). Agents copy wording exactly; never invent it.
+# Strings marked TODO(...) are placeholders until the owner supplies the text.
+
+study_name:
+  text: "How students make judgments about their own work"
+  source: "OL §6 (HANDOFF §2)"
+
+continue_button:
+  text: "TODO(research): continue button label"
+  source: "placeholder"
+
+small_screen_stop:
+  text: "TODO(research): polite stop page for phone-sized screens"
+  source: "HANDOFF §4.3 (wording not yet supplied)"
+
+dirty_build_stop:
+  text: "TODO(tooling): this build has uncommitted changes and cannot start a session"
+  source: "HANDOFF §3 I-BUILD"
+
+token_not_found:
+  text: "TODO(tooling): this session link is not valid; please contact the study team"
+  source: "placeholder"

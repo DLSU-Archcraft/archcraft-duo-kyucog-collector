@@ -1,0 +1,32 @@
+{
+  "name": "archcraft-duo-kyucog-collector",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "jsPsych build for the ArchCraft Duo V1 volunteer session (see HANDOFF.md)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint:words": "tsx scripts/lint-words.ts",
+    "test": "vitest run && npm run lint:words",
+    "checksums": "cd handoff/jspsych-v1 && sha256sum -c reference.sha256"
+  },
+  "dependencies": {
+    "@jspsych/plugin-html-button-response": "2.1.0",
+    "@jspsych/plugin-html-slider-response": "2.1.0",
+    "@jspsych/plugin-survey-text": "2.1.1",
+    "jspsych": "8.4.0"
+  },
+  "devDependencies": {
+    "@rollup/plugin-yaml": "4.1.2",
+    "@types/node": "22.15.30",
+    "jsdom": "26.1.0",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "vite": "7.1.12",
+    "vitest": "3.2.4",
+    "yaml": "2.8.1"
+  }
+}

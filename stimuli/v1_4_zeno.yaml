@@ -1,0 +1,29 @@
+# V1.4 — Controlled Zeno task. Copied verbatim from HANDOFF §2.3 (OL §4.2). Draft wording.
+# `lean` is NOT shown to participants; it is set by the clue-calibration form.
+
+intro:
+  item_id: zeno_intro
+  text: "A group says their circuit is a 2-input XOR. You'll see 8 notes from a test session, one at a time. The test bench is old: **any single reading may be wrong.**"
+  source: "OL §4.2"
+
+rating:
+  prompt: "How likely is it that this circuit is faulty?"
+  min: 0
+  max: 100
+  slider_start: 50   # TODO(research): start position not specified; it is logged per row
+  source: "OL §4.2"
+
+filler:
+  prompt: "How clearly was that note written?"
+  scale: [1, 2, 3, 4, 5, 6, 7]
+  source: "OL §4.2"
+
+clues:
+  - { item_id: zeno_clue_1, text: "Inputs 0,0 → output 0 (expected 0).", lean: "working_weak" }
+  - { item_id: zeno_clue_2, text: "The output took noticeably longer than usual to settle.", lean: "faulty_weak" }
+  - { item_id: zeno_clue_3, text: "Inputs 1,1 → output 1 (expected 0). The tester notes the probe was loose.", lean: "faulty_moderate_caveated" }
+  - { item_id: zeno_clue_4, text: "Re-run of 1,1 → output 0.", lean: "working_partly_cancels_3" }
+  - { item_id: zeno_clue_5, text: "One wire is drawn very close to another; it's unclear whether they touch.", lean: "faulty_weak" }
+  - { item_id: zeno_clue_6, text: "Inputs 0,1 → output 1 (expected 1).", lean: "working_weak" }
+  - { item_id: zeno_clue_7, text: "A teammate says it \"glitched once\" yesterday and couldn't repeat it.", lean: "faulty_weak" }
+  - { item_id: zeno_clue_8, text: "Inputs 1,0 → output flickered, then 1.", lean: "faulty_weak" }
